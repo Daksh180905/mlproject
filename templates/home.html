@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EduPredict | AI Student Analytics</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #080d1c;
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        /* Background */
+        .background-glow {
+            position: fixed;
+            width: 450px;
+            height: 450px;
+            border-radius: 50%;
+            background: #6538ff;
+            filter: blur(180px);
+            opacity: 0.18;
+            top: -150px;
+            left: -100px;
+            z-index: -1;
+        }
+
+        .background-glow.two {
+            background: #00b8d9;
+            right: -150px;
+            left: auto;
+            top: 400px;
+        }
+
+        /* Navbar */
+        .navbar {
+            padding: 22px 8%;
+            background: rgba(255,255,255,0.025);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            backdrop-filter: blur(15px);
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+            color: white;
+            text-decoration: none;
+            letter-spacing: -1px;
+        }
+
+        .logo i {
+            color: #8b7aff;
+            margin-right: 8px;
+        }
+
+        .logo span {
+            color: #9b8cff;
+        }
+
+        .nav-status {
+            font-size: 12px;
+            color: #a5f3fc;
+            background: rgba(34,211,238,0.08);
+            border: 1px solid rgba(34,211,238,0.2);
+            border-radius: 30px;
+            padding: 9px 16px;
+        }
+
+        .status-dot {
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            background: #22d3a6;
+            border-radius: 50%;
+            margin-right: 7px;
+        }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 65px 15px 45px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            color: #b7aaff;
+            background: rgba(139,124,255,0.12);
+            border: 1px solid rgba(139,124,255,0.25);
+            border-radius: 30px;
+            padding: 9px 17px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 23px;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 51px);
+            font-weight: 800;
+            letter-spacing: -2px;
+            line-height: 1.2;
+            margin-bottom: 17px;
+        }
+
+       .hero h1 span {
+            background: linear-gradient(90deg, #a78bfa, #22d3ee);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: #8793aa;
+            font-size: 14px;
+            max-width: 550px;
+            margin: auto;
+            line-height: 1.8;
+        }
+
+        /* Main */
+        .main-container {
+            max-width: 1150px;
+            margin: auto;
+            padding: 0 20px 60px;
+        }
+
+        /* Form card */
+        .form-card {
+            background: rgba(19,27,49,0.85);
+            border: 1px solid rgba(255,255,255,0.09);
+            border-radius: 22px;
+            padding: 34px;
+            box-shadow: 0 25px 70px rgba(0,0,0,0.25);
+            backdrop-filter: blur(20px);
+        }
+
+        .card-heading {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 30px;
+        }
+
+        .heading-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(139,124,255,0.14);
+            border-radius: 13px;
+            color: #a99aff;
+            font-size: 21px;
+        }
+
+        .card-heading h4 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .card-heading p {
+            font-size: 12px;
+            color: #8290a8;
+            margin: 0;
+        }
+
+        .form-label {
+            color: #b9c3d5;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 23px;
+        }
+
+        .form-control {
+            background: #0e172b;
+            border: 1px solid #27344d;
+            color: #f1f5f9;
+            border-radius: 10px;
+            padding: 14px;
+            font-size: 13px;
+            min-height: 48px;
+            transition: 0.25s;
+        }
+
+        .form-control:focus {
+            background: #111d35;
+            border-color: #8875ff;
+            box-shadow: 0 0 0 3px rgba(139,124,255,0.12);
+            color: white;
+        }
+
+        .form-control::placeholder {
+            color: #65738b;
+        }
+
+        select.form-control {
+            color: #cbd5e1;
+        }
+
+        select.form-control option {
+            background: #111d35;
+            color: white;
+        }
+
+        /* Submit button */
+        .predict-btn {
+            width: 100%;
+            border: none;
+            border-radius: 11px;
+            padding: 16px;
+            background: linear-gradient(100deg, #7256f5, #8c5cff);
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            margin-top: 5px;
+            transition: 0.3s;
+            box-shadow: 0 8px 25px rgba(114,86,245,0.2);
+        }
+
+        .predict-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(114,86,245,0.35);
+        }
+
+        /* Result card */
+        .result-card {
+            height: 100%;
+            min-height: 420px;
+            background: linear-gradient(150deg, #28205b, #171b3b 65%, #102b46);
+            border: 1px solid rgba(167,139,250,0.2);
+            border-radius: 22px;
+            padding: 35px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .result-card::before {
+            content: "";
+            position: absolute;
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            background: #8265ff;
+            filter: blur(100px);
+            opacity: 0.22;
+            top: -100px;
+            right: -70px;
+        }
+
+        .result-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .result-icon {
+            width: 75px;
+            height: 75px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 24px;
+            background: rgba(255,255,255,0.09);
+            border: 1px solid rgba(255,255,255,0.13);
+            border-radius: 22px;
+            font-size: 32px;
+            color: #c4b5fd;
+        }
+
+        .result-card h3 {
+            font-size: 21px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        .result-subtitle {
+            font-size: 12px;
+            color: #a5b4d0;
+        }
+
+        .score-box {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.09);
+            border-radius: 17px;
+            padding: 25px 15px;
+            margin: 30px 0 20px;
+        }
+
+        .score {
+            font-size: 49px;
+            font-weight: 800;
+            color: #c4b5fd;
+            letter-spacing: -2px;
+        }
+
+        .score small {
+            font-size: 17px;
+            color: #94a3b8;
+            letter-spacing: 0;
+        }
+
+        .score-caption {
+            color: #a5b4d0;
+            font-size: 11px;
+            margin-top: 8px;
+        }
+
+        .result-badge {
+            display: inline-block;
+            padding: 9px 16px;
+            border-radius: 30px;
+            background: rgba(45,212,191,0.1);
+            border: 1px solid rgba(45,212,191,0.2);
+            color: #5eead4;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .result-note {
+            color: #8293b0;
+            font-size: 11px;
+            line-height: 1.7;
+            margin-top: 25px;
+        }
+
+        /* Bottom info */
+        .info-row {
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+            flex-wrap: wrap;
+            margin-top: 32px;
+        }
+
+        .info-item {
+            color: #8290a8;
+            font-size: 11px;
+        }
+
+        .info-item i {
+            color: #9b8cff;
+            margin-right: 6px;
+        }
+
+        footer {
+            border-top: 1px solid rgba(255,255,255,0.07);
+            text-align: center;
+            padding: 23px;
+            color: #66738a;
+            font-size: 11px;
+        }
+
+        @media(max-width: 768px) {
+            .navbar {
+                padding: 18px 5%;
+            }
+
+            .hero {
+                padding-top: 45px;
+            }
+
+            .form-card, .result-card {
+                padding: 24px;
+            }
+
+            .result-card {
+                min-height: 360px;
+            }
+
+            .info-row {
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="background-glow"></div>
+<div class="background-glow two"></div>
+
+<!-- Navbar -->
+<nav class="navbar d-flex justify-content-between align-items-center">
+
+    <a href="/" class="logo">
+        <i class="bi bi-mortarboard-fill"></i>Edu<span>Predict</span>
+    </a>
+
+    <div class="nav-status">
+        <span class="status-dot"></span>
+        Prediction System Active
+    </div>
+
+</nav>
+
+
+<!-- Hero -->
+<section class="hero">
+
+    <div class="hero-tag">
+        <i class="bi bi-stars"></i> SMART ACADEMIC ANALYTICS
+    </div>
+
+    <h1>
+        Unlock Your Academic<br>
+        <span>Performance Potential.</span>
+    </h1>
+
+    <p>
+        Discover your estimated mathematics performance with
+        intelligent machine learning predictions based on your
+        academic information.
+    </p>
+
+</section>
+
+
+<!-- Main Content -->
+<div class="main-container">
+
+    <div class="row g-4">
+
+        <!-- Input Form -->
+        <div class="col-lg-7">
+
+            <div class="form-card">
+
+                <div class="card-heading">
+
+                    <div class="heading-icon">
+                        <i class="bi bi-person-lines-fill"></i>
+                    </div>
+
+                    <div>
+                        <h4>Student Details</h4>
+                        <p>Provide your academic information below</p>
+                    </div>
+
+                </div>
+
+
+                <form action="{{ url_for('predict_datapoint') }}" method="post">
+
+                    <div class="row">
+
+                        <div class="col-md-6 form-group">
+                            <label class="form-label">Gender</label>
+                            <select class="form-control" name="gender" required>
+                                <option value="" disabled selected>Select gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6 form-group">
+                            <label class="form-label">Race / Ethnicity</label>
+                            <select class="form-control" name="ethnicity" required>
+                                <option value="" disabled selected>Select group</option>
+                                <option value="group A">Group A</option>
+                                <option value="group B">Group B</option>
+                                <option value="group C">Group C</option>
+                                <option value="group D">Group D</option>
+                                <option value="group E">Group E</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6 form-group">
+                            <label class="form-label">Parental Education</label>
+                            <select class="form-control"
+                                name="parental_level_of_education" required>
+                                <option value="" disabled selected>Select education</option>
+                                <option value="associate's degree">Associate's degree</option>
+                                <option value="bachelor's degree">Bachelor's degree</option>
+                                <option value="high school">High school</option>
+                                <option value="master's degree">Master's degree</option>
+                                <option value="some college">Some college</option>
+                                <option value="some high school">Some high school</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6 form-group">
+                            <label class="form-label">Lunch Type</label>
+                            <select class="form-control" name="lunch" required>
+                                <option value="" disabled selected>Select lunch type</option>
+                                <option value="standard">Standard</option>
+                                <option value="free/reduced">Free / Reduced</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6 form-group">
+                            <label class="form-label">Test Preparation Course</label>
+                            <select class="form-control"
+                                name="test_preparation_course" required>
+                                <option value="" disabled selected>Select course</option>
+                                <option value="none">None</option>
+                                <option value="completed">Completed</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6 form-group">
+                            <label class="form-label">Reading Score</label>
+                            <input type="number"
+                                class="form-control"
+                                name="reading_score"
+                                placeholder="Enter score (0-100)"
+                                min="0" max="100" required>
+                        </div>
+
+                        <div class="col-md-6 form-group">
+                            <label class="form-label">Writing Score</label>
+                            <input type="number"
+                                class="form-control"
+                                name="writing_score"
+                                placeholder="Enter score (0-100)"
+                                min="0" max="100" required>
+                        </div>
+
+                    </div>
+
+
+                    <button type="submit" class="predict-btn">
+                        <i class="bi bi-stars me-2"></i>
+                        Generate My Prediction
+                        <i class="bi bi-arrow-right ms-2"></i>
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+
+        <!-- Prediction Result -->
+        <div class="col-lg-5">
+
+            <div class="result-card">
+
+                <div class="result-content">
+
+                    <div class="result-icon">
+                        <i class="bi bi-graph-up-arrow"></i>
+                    </div>
+
+                    <h3>Performance Insights</h3>
+
+                    <p class="result-subtitle">
+                        Your mathematics score prediction
+                    </p>
+
+
+                    <div class="score-box">
+
+                        {% if results is defined and results is not none %}
+
+                            <div class="score">
+                                {{ "%.2f"|format(results|float) }}
+                                <small>/ 100</small>
+                            </div>
+
+                            <div class="score-caption">
+                                Estimated Mathematics Score
+                            </div>
+
+                        {% else %}
+
+                            <div class="score">
+                                -- <small>/ 100</small>
+                            </div>
+
+                            <div class="score-caption">
+                                Your score will appear here
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    {% if results is defined and results is not none %}
+
+                        <span class="result-badge">
+                            <i class="bi bi-check-circle-fill me-1"></i>
+                            Prediction Generated
+                        </span>
+
+                    {% else %}
+
+                        <span class="result-badge">
+                            <i class="bi bi-hourglass-split me-1"></i>
+                            Awaiting Student Details
+                        </span>
+
+                    {% endif %}
+
+
+                    <p class="result-note">
+                        This prediction is an estimate generated
+                        using a trained machine learning model.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Features -->
+    <div class="info-row">
+
+        <div class="info-item">
+            <i class="bi bi-shield-check"></i>
+            ML Powered
+        </div>
+
+        <div class="info-item">
+            <i class="bi bi-lightning-charge"></i>
+            Quick Prediction
+        </div>
+
+        <div class="info-item">
+            <i class="bi bi-bar-chart-line"></i>
+            Academic Insights
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Footer -->
+<footer>
+    © 2026 EduPredict | Student Exam Performance Indicator
+</footer>
+
+
+</body>
+</html>
